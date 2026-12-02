@@ -48,7 +48,7 @@ window.PORTFOLIO = {
       type: { en: "University team project", zh: "大学团队项目" },
       role: { en: "Gameplay programmer / systems developer", zh: "玩法程序 / 系统开发" },
       tools: ["Unity", "C#", "Git", "Claude Opus"],
-      cover: null, // 还没有截图：会显示文字封面。有图后填 "assets/games/well-be-right-back/cover.jpg"
+      cover: "assets/games/well-be-right-back/cover.jpg", // 设为 null 会显示文字封面
       coverText: { en: "Keep the power on.", zh: "让电一直亮着。" },
       gallery: [],
       summary: {
