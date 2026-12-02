@@ -83,19 +83,21 @@ window.PORTFOLIO = {
       type: { en: "Independent project", zh: "独立项目" },
       role: { en: "Lead game designer / project lead", zh: "主策划 / 项目负责人" },
       tools: ["Unity 6", "URP", "C#", "Claude Code", "Codex"],
-      cover: "assets/games/fire-chaser/map.jpg",
+      cover: "assets/games/fire-chaser/tutorial-campfire.jpg",
       // fit: "contain" 让整张图完整显示（适合角色立绘），默认是裁切铺满
       gallery: [
-        { src: "assets/games/fire-chaser/hearth.jpg", caption: { en: "Safe house hearth: the only guaranteed light", zh: "安全屋火塘：唯一稳定的光源" } },
-        { src: "assets/games/fire-chaser/campfire.jpg", caption: { en: "Spending fuel on a campfire for a temporary safe zone", zh: "消耗燃料搭建临时安全区的火堆" } },
-        { src: "assets/games/fire-chaser/bridge-torches.jpg", caption: { en: "Torches marking the route across the bridge", zh: "桥头火把标出的光路" } },
-        { src: "assets/games/fire-chaser/fireflies.jpg", caption: { en: "The dark forest during play", zh: "游戏中的黑暗森林" } },
-        { src: "assets/games/fire-chaser/shelter.jpg", caption: { en: "Inside the shelter", zh: "庇护所内部" } },
+        { src: "assets/games/fire-chaser/tutorial-start.jpg", caption: { en: "Tutorial map: a corridor of safe light", zh: "新手地图：一条由安全光串起的走廊" } },
+        { src: "assets/games/fire-chaser/tutorial-place-fire.jpg", caption: { en: "A lamp is broken, so place a campfire to cross the dark", zh: "灯坏了，在暗处边缘按 Q 生火才能通过" } },
+        { src: "assets/games/fire-chaser/tutorial-search.jpg", caption: { en: "Trapped by rubble: search the box for explosives", zh: "来路被堵死，搜索箱子找到炸药" } },
+        { src: "assets/games/fire-chaser/tutorial-fuse.jpg", caption: { en: "Plant the charge and get clear", zh: "安放炸药，快退开" } },
+        { src: "assets/games/fire-chaser/tutorial-stairs.jpg", caption: { en: "The wall is open and stairs lead down", zh: "墙炸开了，后面是往下的台阶" } },
+        { src: "assets/games/fire-chaser/tutorial-cutscene.jpg", caption: { en: "Stairs cutscene into the safe house", zh: "下楼进入安全屋的过场" } },
+        { src: "assets/games/fire-chaser/hearth.jpg", caption: { en: "Safe house hearth", zh: "安全屋火塘" } },
+        { src: "assets/games/fire-chaser/campfire.jpg", caption: { en: "A campfire in the open world", zh: "野外的火堆" } },
         { src: "assets/games/fire-chaser/backpack.jpg", caption: { en: "Backpack and loot", zh: "背包与战利品" } },
-        { src: "assets/games/fire-chaser/crafting.jpg", caption: { en: "Crafting menu", zh: "制作界面" } },
         { src: "assets/games/fire-chaser/seeker.jpg", caption: { en: "The Seeker, player character", zh: "玩家角色：寻火者" }, fit: "contain" },
         { src: "assets/games/fire-chaser/firelost.jpg", caption: { en: "The Firelost, melee enemy", zh: "近战敌人：失火者" }, fit: "contain" },
-        { src: "assets/games/fire-chaser/firelost-sheet.jpg", caption: { en: "Firelost turnaround", zh: "失火者三视图" } }
+        { src: "assets/games/fire-chaser/map.jpg", caption: { en: "Map 01 layout blueprint", zh: "地图 01 布局蓝图" } }
       ],
       summary: {
         en: "A 2.5D top-down PvE extraction-survival game set in permanent darkness. From a fixed safe house you follow scarce safe light into the wild, loot, and decide whether to burn fuel you could have carried home to light a fire and stay alive.",
