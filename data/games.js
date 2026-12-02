@@ -17,19 +17,17 @@ window.PORTFOLIO = {
     about: {
       en: [
         "I study game design at UC Irvine (UCI) and have shipped several team game jam projects, usually owning gameplay code, interaction systems and event logic.",
-        "My current work is two longer projects: Fire Chaser, an extraction-survival game I lead, and We'll Be Right Back, a co-op survival game where I built the multiplayer voice systems.",
-        "I use AI-assisted development (Claude Code, Codex) as part of my workflow, and I am explicit about it: I set the design, review the implementation and define how each feature is tested."
+        "My current work is two longer projects: Fire Chaser, an extraction-survival game I lead, and We'll Be Right Back, a co-op survival game where I built the multiplayer voice systems."
       ],
       zh: [
         "我在加州大学尔湾分校（UCI）学习游戏设计，参与过多个团队 Game Jam 项目，通常负责玩法代码、交互系统和事件逻辑。",
-        "目前在做两个长期项目：我主导的搜打撤生存游戏《向火而生》，以及合作生存游戏 We'll Be Right Back，我在其中负责多人语音系统。",
-        "我把 AI 辅助开发（Claude Code、Codex）作为工作流程的一部分，并且如实说明：设计由我决定，实现由我审查，每个功能怎么验收也由我定义。"
+        "目前在做两个长期项目：我主导的搜打撤生存游戏《向火而生》，以及合作生存游戏 We'll Be Right Back，我在其中负责多人语音系统。"
       ]
     },
     skills: [
       { label: { en: "Engines & code", zh: "引擎与代码" }, items: ["Unity 6", "C#", "URP", "Input System", "ScriptableObjects"] },
       { label: { en: "Design", zh: "策划" }, items: [{ en: "Systems & economy", zh: "系统与数值" }, { en: "Risk–reward loops", zh: "风险收益循环" }, { en: "Level pacing", zh: "关卡节奏" }, { en: "Environmental storytelling", zh: "环境叙事" }] },
-      { label: { en: "Workflow", zh: "工作方式" }, items: ["Git / GitHub", { en: "AI-assisted development", zh: "AI 辅助开发" }, { en: "Playtest planning", zh: "测试与验收" }] }
+      { label: { en: "Workflow", zh: "工作方式" }, items: ["Git / GitHub", { en: "Playtest planning", zh: "测试与验收" }] }
     ],
     links: [
       { label: "GitHub", url: "https://github.com/moonchaserlu" },
@@ -100,12 +98,12 @@ window.PORTFOLIO = {
         en: [
           "Led the concept and defined the risk–reward extraction loop: keep looting, or return safely with what you have.",
           "Specified inventory, items, loot, weapons, combat and extraction rules, with tunable prototype parameters and playtest goals.",
-          "Directed an AI-assisted Unity prototype workflow, reviewed implementation and wrote validation criteria for a playable vertical slice."
+          "Directed the Unity prototype, reviewed implementation and wrote validation criteria for a playable vertical slice."
         ],
         zh: [
           "主导游戏概念，定义“继续搜刮还是安全撤离”的风险收益循环。",
           "制定背包、物品、战利品、武器、战斗和撤离规则，以及可调的原型参数和测试目标。",
-          "主导 AI 辅助的 Unity 原型开发流程，审查实现需求，并为可玩垂直切片制定验收标准。"
+          "主导 Unity 原型开发，审查实现需求，并为可玩垂直切片制定验收标准。"
         ]
       },
       links: [
