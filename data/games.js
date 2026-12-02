@@ -86,6 +86,13 @@ window.PORTFOLIO = {
       cover: "assets/games/fire-chaser/map.jpg",
       // fit: "contain" 让整张图完整显示（适合角色立绘），默认是裁切铺满
       gallery: [
+        { src: "assets/games/fire-chaser/hearth.jpg", caption: { en: "Safe house hearth: the only guaranteed light", zh: "安全屋火塘：唯一稳定的光源" } },
+        { src: "assets/games/fire-chaser/campfire.jpg", caption: { en: "Spending fuel on a campfire for a temporary safe zone", zh: "消耗燃料搭建临时安全区的火堆" } },
+        { src: "assets/games/fire-chaser/bridge-torches.jpg", caption: { en: "Torches marking the route across the bridge", zh: "桥头火把标出的光路" } },
+        { src: "assets/games/fire-chaser/fireflies.jpg", caption: { en: "The dark forest during play", zh: "游戏中的黑暗森林" } },
+        { src: "assets/games/fire-chaser/shelter.jpg", caption: { en: "Inside the shelter", zh: "庇护所内部" } },
+        { src: "assets/games/fire-chaser/backpack.jpg", caption: { en: "Backpack and loot", zh: "背包与战利品" } },
+        { src: "assets/games/fire-chaser/crafting.jpg", caption: { en: "Crafting menu", zh: "制作界面" } },
         { src: "assets/games/fire-chaser/seeker.jpg", caption: { en: "The Seeker, player character", zh: "玩家角色：寻火者" }, fit: "contain" },
         { src: "assets/games/fire-chaser/firelost.jpg", caption: { en: "The Firelost, melee enemy", zh: "近战敌人：失火者" }, fit: "contain" },
         { src: "assets/games/fire-chaser/firelost-sheet.jpg", caption: { en: "Firelost turnaround", zh: "失火者三视图" } }
