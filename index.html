@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Zhengyan Lu Games</title>
+<meta name="description" content="Game portfolio of Zhengyan Lu: game design and gameplay programming in Unity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but a portfolio shown to studios and schools: confident, not loud
+   IDEA a game shelf at night: each game is its own box art, the moon chaser walks past them
+   PICTURE a full-width row of the five covers as box art, each game's own colours
+   COLOUR night charcoal ground / white in light; ink; ember orange accent; each game brings its accent
+   TYPE Archivo expanded 800 display + Inter (Noto Sans SC for Chinese)
+   LAYOUT name + intro across the top, cover shelf beneath; games as wide bands, cover left 7/12, notes right 5/12; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e11);--bg2:light-dark(#f3f3f5,#17171c);--ink:light-dark(#121214,#f2f1ee);--mute:light-dark(#55565e,#a9a8b0);--line:light-dark(#dedfe4,#2a2a32);--ember:light-dark(#d8461c,#ff6a2b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+:lang(zh) body,html[lang=zh] body{font-family:Inter,"Noto Sans SC",system-ui,sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.moon{width:22px;height:22px;flex:none}
+.nav a.l{text-decoration:none;color:var(--mute);font-weight:500}
+.nav a.l:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 14px Inter,"Noto Sans SC",sans-serif;border:0;background:none;color:var(--mute);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero h1{font-size:clamp(44px,8vw,96px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.role{font-weight:600;color:var(--ember);font-size:18px;margin:14px 0 0}
+.intro{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:0;max-width:36em}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.box{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.box .art{aspect-ratio:16/11;border-radius:10px;overflow:hidden;background:#111;position:relative;transition:transform .25s ease}
+.box:hover .art{transform:translateY(-6px)}
+.box img{width:100%;height:100%;object-fit:cover}
+.box span{font-weight:600;font-size:15px}
+.box small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+/* text cover for a game without art */
+.tcover{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 110%,color-mix(in srgb,var(--a) 55%,#000) 0%,#06080f 70%);color:#eef4ff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,22px)}
+.tcover b{font-family:Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(18px,2.2vw,30px);line-height:1.05;letter-spacing:-.02em}
+.tcover em{font-style:normal;font-size:14px;opacity:.8}
+.tcover svg{width:50%;max-width:150px;align-self:center}
+/* game bands */
+.game{border-top:1px solid var(--line)}
+.game .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:start}
+.game:nth-child(even) .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.game:nth-child(even) .media{order:2}
+.stage{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#111;position:relative}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage img.contain{object-fit:contain;background:#2a2622}
+.thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.thumbs button{flex:0 0 auto;width:112px;scroll-snap-align:start;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;background:var(--bg2);aspect-ratio:16/10}
+.thumbs button[aria-pressed=true]{border-color:var(--a)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:13px;color:var(--mute);margin-top:6px;min-height:1.4em}
+.info h2{font-size:clamp(32px,4vw,52px)}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:18px 0;font-size:15px}
+.meta dt{color:var(--mute)}
+.meta dd{margin:0;font-weight:500}
+.status{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--ink);margin-left:10px;vertical-align:middle;letter-spacing:0;font-family:Inter,"Noto Sans SC",sans-serif;font-stretch:100%}
+.summary{margin:0 0 18px;font-size:17px}
+.info h3{font-size:16px;font-family:Inter,"Noto Sans SC",sans-serif;font-stretch:100%;font-weight:600;letter-spacing:0;margin:0 0 8px}
+.info ul{margin:0 0 20px;padding-left:1.1em}
+.info li{margin-bottom:6px}
+.info li::marker{color:var(--a)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--a);border-color:var(--a);color:#0b0b0d}
+.btn.p:hover{filter:brightness(1.08)}
+/* about */
+.about{background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px)}
+.about h2,.contact h2{font-size:clamp(32px,4vw,52px);margin-bottom:18px}
+.about p{margin:0 0 14px;font-size:17px}
+.skill{margin-bottom:18px}
+.skill b{display:block;margin-bottom:8px}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.contact p{margin:0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.shelf{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,38%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.box{scroll-snap-align:start}}
+@media(max-width:760px){.hero .top,.game .wrap,.game:nth-child(even) .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.game:nth-child(even) .media{order:0}.nav a.l{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box .art{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav band">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 2.5a9.5 9.5 0 1 0 6 16.8A8 8 0 0 1 15.5 2.5z" fill="var(--ember)"/></svg><span id="navName">Zhengyan Lu</span></a>
+    <a class="l" href="#games" data-t="navGames">Games</a>
+    <a class="l" href="#about" data-t="navAbout">About</a>
+    <a class="l" href="#contact" data-t="navContact">Contact</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" data-lang="en">EN</button>
+      <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="heroName">Zhengyan Lu</h1>
+        <p class="role" id="heroRole"></p>
+      </div>
+      <p class="intro" id="heroIntro"></p>
+    </div>
+    <div class="shelf" id="shelf" aria-label="Games"></div>
+  </div>
+</header>
+
+<main id="games"></main>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div><h2 data-t="aboutTitle">About me</h2><div id="aboutText"></div></div>
+    <div id="skills"></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div><h2 data-t="contactTitle">Let's talk</h2><p data-t="contactText">Builds, source code and devlogs live here.</p></div>
+    <div class="btns" id="contactLinks"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script src="data/games.js"></script>
+<script>
+{
+  const UI = {
+    en: { navGames: "Games", navAbout: "About", navContact: "Contact", aboutTitle: "About me", contactTitle: "Let's talk", contactText: "Builds, source code and devlogs live here.", period: "When", role: "My role", type: "Project", built: "Built with", did: "What I did" },
+    zh: { navGames: "作品", navAbout: "关于我", navContact: "联系", aboutTitle: "关于我", contactTitle: "联系我", contactText: "可玩版本、源码和开发记录都在这里。", period: "时间", role: "我的角色", type: "项目类型", built: "工具", did: "我负责的内容" }
+  };
+  const P = window.PORTFOLIO;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let lang = "en";
+  try { const s = localStorage.getItem("lang"); if (s === "zh" || s === "en") lang = s; } catch (e) {}
+  const t = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.en) : v;
+
+  const powerSvg = '<svg viewBox="0 0 120 70" aria-hidden="true"><rect x="4" y="10" width="100" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><rect x="106" y="25" width="10" height="20" rx="3" fill="currentColor"/>' +
+    [0,1,2,3].map(i => `<rect x="${13 + i * 22}" y="19" width="16" height="32" rx="3" fill="currentColor" opacity="${i < 3 ? 1 : .25}"/>`).join('') + '</svg>';
+  const coverArt = g => g.cover
+    ? `<img src="${esc(g.cover)}" alt="${esc(t(g.title))}" loading="lazy">`
+    : `<div class="tcover" style="--a:${esc(g.accent)}"><b>${esc(t(g.title))}</b>${powerSvg}<em>${esc(t(g.coverText))}</em></div>`;
+
+  function render() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-t]").forEach(el => el.textContent = UI[lang][el.dataset.t]);
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    const pr = P.profile;
+    document.getElementById("heroName").textContent = pr.name;
+    document.getElementById("heroRole").textContent = t(pr.role);
+    document.getElementById("heroIntro").textContent = t(pr.intro);
+
+    document.getElementById("shelf").innerHTML = P.games.map(g =>
+      `<a class="box" href="#${esc(g.id)}"><div class="art">${coverArt(g)}</div><span>${esc(t(g.title))}<small>${esc(t(g.period))}</small></span></a>`).join("");
+
+    document.getElementById("games").innerHTML = P.games.map(g => {
+      const shots = [g.cover ? { src: g.cover, caption: null } : null, ...(g.gallery || [])].filter(Boolean);
+      const thumbs = shots.length > 1 ? `<div class="thumbs">${shots.map((s, i) =>
+        `<button type="button" aria-pressed="${i === 0}" data-src="${esc(s.src)}" data-cap="${esc(t(s.caption) || "")}" data-fit="${esc(s.fit || "")}" aria-label="${esc(t(s.caption) || t(g.title))}"><img src="${esc(s.src)}" alt="" loading="lazy"></button>`).join("")}</div><div class="cap"></div>` : "";
+      return `<section class="game band" id="${esc(g.id)}" style="--a:${esc(g.accent)}"><div class="wrap">
+        <div class="media"><div class="stage">${coverArt(g)}</div>${thumbs}</div>
+        <div class="info">
+          <h2>${esc(t(g.title))}${g.status ? `<span class="status">${esc(t(g.status))}</span>` : ""}</h2>
+          <dl class="meta"><dt>${UI[lang].role}</dt><dd>${esc(t(g.role))}</dd><dt>${UI[lang].period}</dt><dd>${esc(t(g.period))}</dd><dt>${UI[lang].type}</dt><dd>${esc(t(g.type))}</dd></dl>
+          <p class="summary">${esc(t(g.summary))}</p>
+          <h3>${UI[lang].did}</h3>
+          <ul>${(t(g.contributions) || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+          <div class="tags" aria-label="${UI[lang].built}">${g.tools.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+          <div class="btns">${g.links.map(l => `<a class="btn${l.primary ? " p" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))} ↗</a>`).join("")}</div>
+        </div></div></section>`;
+    }).join("");
+
+    document.getElementById("aboutText").innerHTML = t(pr.about).map(p => `<p>${esc(p)}</p>`).join("");
+    document.getElementById("skills").innerHTML = pr.skills.map(s =>
+      `<div class="skill"><b>${esc(t(s.label))}</b><div class="tags">${s.items.map(i => `<span>${esc(t(i))}</span>`).join("")}</div></div>`).join("");
+    document.getElementById("contactLinks").innerHTML = pr.links.map(l =>
+      `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text || l.label)} ↗</a>`).join("");
+    document.getElementById("foot").textContent = `© ${new Date().getFullYear()} ${pr.name}`;
+  }
+
+  document.addEventListener("click", e => {
+    const lb = e.target.closest(".lang button");
+    if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); } catch (err) {} render(); return; }
+    const tb = e.target.closest(".thumbs button");
+    if (tb) {
+      const media = tb.closest(".media");
+      const img = media.querySelector(".stage img");
+      img.src = tb.dataset.src;
+      img.classList.toggle("contain", tb.dataset.fit === "contain");
+      media.querySelector(".cap").textContent = tb.dataset.cap;
+      media.querySelectorAll(".thumbs button").forEach(b => b.setAttribute("aria-pressed", b === tb));
+    }
+  });
+  render();
+}
+</script>
+</body>
+</html>
