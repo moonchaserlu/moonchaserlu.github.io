@@ -86,6 +86,7 @@ window.PORTFOLIO = {
       cover: "assets/games/fire-chaser/tutorial-campfire.jpg",
       // fit: "contain" 让整张图完整显示（适合角色立绘），默认是裁切铺满
       gallery: [
+        { src: "assets/games/fire-chaser/key-art.jpg", caption: { en: "Key art", zh: "主视觉" }, fit: "contain" },
         { src: "assets/games/fire-chaser/tutorial-start.jpg", caption: { en: "Tutorial map: a corridor of safe light", zh: "新手地图：一条由安全光串起的走廊" } },
         { src: "assets/games/fire-chaser/tutorial-place-fire.jpg", caption: { en: "A lamp is broken, so place a campfire to cross the dark", zh: "灯坏了，在暗处边缘按 Q 生火才能通过" } },
         { src: "assets/games/fire-chaser/tutorial-search.jpg", caption: { en: "Trapped by rubble: search the box for explosives", zh: "来路被堵死，搜索箱子找到炸药" } },
@@ -116,6 +117,7 @@ window.PORTFOLIO = {
         ]
       },
       links: [
+        { label: { en: "Download on itch.io", zh: "itch.io 下载" }, url: "https://moonchaserlu.itch.io/firechaser", primary: true },
         { label: { en: "Source", zh: "源码" }, url: "https://github.com/moonchaserlu/firechaser" }
       ]
     },
@@ -129,6 +131,9 @@ window.PORTFOLIO = {
       tools: ["Unity", "C#"],
       cover: "assets/games/escape-the-room/ending.jpg",
       gallery: [
+        { src: "assets/games/escape-the-room/play-room.jpg", caption: { en: "In game: the looping hallway", zh: "实机：循环的走廊" } },
+        { src: "assets/games/escape-the-room/play-painting.jpg", caption: { en: "Press E to inspect and change the paintings", zh: "按 E 调查，画会发生变化" } },
+        { src: "assets/games/escape-the-room/play-door.jpg", caption: { en: "Walking through the door resets the room", zh: "穿过门后房间重置" } },
         { src: "assets/games/escape-the-room/cover.jpg", caption: { en: "Title screen", zh: "标题画面" } },
         { src: "assets/games/escape-the-room/poster.jpg", caption: { en: "In-game puzzle board", zh: "游戏内谜题板" } }
       ],
@@ -162,7 +167,12 @@ window.PORTFOLIO = {
       role: { en: "Gameplay designer / programmer", zh: "玩法策划 / 程序" },
       tools: ["Unity", "C#"],
       cover: "assets/games/summer-island/cover.jpg",
-      gallery: [],
+      gallery: [
+        { src: "assets/games/summer-island/play-monsters.jpg", caption: { en: "Fruit monsters on the beach", zh: "海滩上的水果怪物" } },
+        { src: "assets/games/summer-island/play-beach.jpg", caption: { en: "Collecting ingredients for the order", zh: "为订单收集食材" } },
+        { src: "assets/games/summer-island/play-kitchen.jpg", caption: { en: "The smoothie kitchen", zh: "制作果汁的厨房" } },
+        { src: "assets/games/summer-island/controls.jpg", caption: { en: "Controls screen", zh: "操作说明" } }
+      ],
       summary: {
         en: "A game prototype with combat encounters, interactive scenarios and a dual-context structure that moves between two kinds of play.",
         zh: "包含战斗遭遇、互动情景和“双场景”结构的游戏原型。"
@@ -194,6 +204,10 @@ window.PORTFOLIO = {
       tools: ["Unity", "C#"],
       cover: "assets/games/awaken/cover.jpg",
       gallery: [
+        { src: "assets/games/awaken/play-controls.jpg", caption: { en: "Opening area and controls", zh: "开场区域与操作提示" } },
+        { src: "assets/games/awaken/play-spirits.jpg", caption: { en: "Tutorial: purify spirits from above", zh: "教学：从上方净化精灵" } },
+        { src: "assets/games/awaken/play-forest.jpg", caption: { en: "Mossy forest platforms", zh: "长满青苔的森林平台" } },
+        { src: "assets/games/awaken/play-ledge.jpg", caption: { en: "Exploring toward a spirit", zh: "向精灵探索" } },
         { src: "assets/games/awaken/world.jpg", caption: { en: "Forest level background", zh: "森林关卡背景" } }
       ],
       summary: {
