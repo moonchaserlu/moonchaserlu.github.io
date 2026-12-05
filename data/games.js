@@ -48,7 +48,13 @@ window.PORTFOLIO = {
       tools: ["Unity", "C#", "Git", "Claude Opus"],
       cover: "assets/games/well-be-right-back/cover.jpg", // 设为 null 会显示文字封面
       coverText: { en: "Keep the power on.", zh: "让电一直亮着。" },
-      gallery: [],
+      gallery: [
+        { src: "assets/games/well-be-right-back/play-room.jpg", caption: { en: "Spawn pods in the maintenance room, broadcast HUD on screen", zh: "维修室里的出生舱，画面上是直播风格的 HUD" } },
+        { src: "assets/games/well-be-right-back/play-ingame1.jpg", caption: { en: "Checking an empty pod", zh: "查看一个空的出生舱" } },
+        { src: "assets/games/well-be-right-back/play-sewer.jpg", caption: { en: "Sewer Junction", zh: "下水道枢纽" } },
+        { src: "assets/games/well-be-right-back/settings-audio.jpg", caption: { en: "Audio and voice chat settings I built: walkie-talkie volume, mic input, and a warning that monsters can hear you", zh: "我做的音频与语音设置：对讲机音量、麦克风输入，并提示怪物能听到你的声音" } },
+        { src: "assets/games/well-be-right-back/controls.jpg", caption: { en: "In-game menu with controls, including push-to-talk and radio", zh: "游戏内菜单与操作说明，包括按键说话和对讲机" } }
+      ],
       summary: {
         en: "A 3D co-op survival and extraction game. Players explore dangerous areas, collect supplies and return to a safe room, while keeping a shared electricity supply alive. Monsters and changing events push the team to coordinate and decide when to head back.",
         zh: "3D 合作生存撤离游戏。玩家进入危险区域搜集物资、返回安全屋，同时要维持全队共享的电力。怪物和随机事件迫使队伍协作，并决定什么时候撤回。"
