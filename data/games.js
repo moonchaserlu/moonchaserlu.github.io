@@ -30,9 +30,9 @@ window.PORTFOLIO = {
       { label: { en: "Workflow", zh: "工作方式" }, items: ["Git / GitHub", { en: "Playtest planning", zh: "测试与验收" }] }
     ],
     links: [
+      { label: "Email", url: "mailto:moonchaserlu@gmail.com", text: "moonchaserlu@gmail.com" },
       { label: "GitHub", url: "https://github.com/moonchaserlu" },
       { label: "itch.io", url: "https://moonchaserlu.itch.io" }
-      // 想公开邮箱的话，在这里加一行：{ label: "Email", url: "mailto:you@example.com", text: "you@example.com" }
     ]
   },
 

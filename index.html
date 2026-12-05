@@ -139,7 +139,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 <section class="contact band" id="contact">
   <div class="wrap">
-    <div><h2 data-t="contactTitle">Let's talk</h2><p data-t="contactText">Builds, source code and devlogs live here.</p></div>
+    <div><h2 data-t="contactTitle">Let's talk</h2><p data-t="contactText">Email me, or find builds and source code here.</p></div>
     <div class="btns" id="contactLinks"></div>
   </div>
 </section>
@@ -150,8 +150,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <script>
 {
   const UI = {
-    en: { navGames: "Games", navAbout: "About", navContact: "Contact", aboutTitle: "About me", contactTitle: "Let's talk", contactText: "Builds, source code and devlogs live here.", period: "When", role: "My role", type: "Project", built: "Built with", did: "What I did" },
-    zh: { navGames: "作品", navAbout: "关于我", navContact: "联系", aboutTitle: "关于我", contactTitle: "联系我", contactText: "可玩版本、源码和开发记录都在这里。", period: "时间", role: "我的角色", type: "项目类型", built: "工具", did: "我负责的内容" }
+    en: { navGames: "Games", navAbout: "About", navContact: "Contact", aboutTitle: "About me", contactTitle: "Let's talk", contactText: "Email me, or find builds and source code here.", period: "When", role: "My role", type: "Project", built: "Built with", did: "What I did" },
+    zh: { navGames: "作品", navAbout: "关于我", navContact: "联系", aboutTitle: "关于我", contactTitle: "联系我", contactText: "欢迎发邮件联系我，可玩版本和源码也在这里。", period: "时间", role: "我的角色", type: "项目类型", built: "工具", did: "我负责的内容" }
   };
   const P = window.PORTFOLIO;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -198,7 +198,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
     document.getElementById("skills").innerHTML = pr.skills.map(s =>
       `<div class="skill"><b>${esc(t(s.label))}</b><div class="tags">${s.items.map(i => `<span>${esc(t(i))}</span>`).join("")}</div></div>`).join("");
     document.getElementById("contactLinks").innerHTML = pr.links.map(l =>
-      `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text || l.label)} ↗</a>`).join("");
+      l.url.startsWith("mailto:") ? `<a class="btn p" style="--a:var(--ember)" href="${esc(l.url)}">${esc(l.text || l.label)}</a>`
+        : `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text || l.label)} ↗</a>`).join("");
     document.getElementById("foot").textContent = `© ${new Date().getFullYear()} ${pr.name}`;
   }
 
